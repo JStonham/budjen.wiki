@@ -1,3 +1,3 @@
 # Table of Contents
 
-[Product Design](product-design)
+- [Product Design](product-design)
