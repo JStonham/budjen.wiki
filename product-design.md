@@ -63,4 +63,34 @@ budjen help
 These are the commands available in budjen:
 
    print - Prints a list of transactions.
+   add - Adds a new transaction.
+        --credit
+        --debit
+        --description "any words"
+        --amount 1200 [£12.00. Can be any positive value.]
+```
+
+# Adding Transactions (`budjen add`)
+
+Adds a transaction using the following mandatory flags:
+
+```
+--credit [The transaction is a credit type]
+--debit [The transaction is a debit type]
+--description "skiing holiday" [The transaction is for a skiing holiday]
+--amount 234500 [The amount is £2345.00. The amount can only be a positive value.]
+```
+
+The current date will be automatically set for each transaction.
+
+## Example
+
+```
+budjen add --debit --description "holiday" --amount 234500
+```
+
+```
+budjen add --debit --description "holiday"
+
+Error: 'budjen add' called without required parameter: '--amount'
 ```
