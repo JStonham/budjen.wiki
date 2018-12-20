@@ -16,6 +16,8 @@ Java can create JSON representations of its objects using JSONArray and JSONObje
 
 Create a PersistTransaction class with method. Method takes list of transactions as argument and converts to strings and writes to a file. Returns JSON representations of strings.
 
+http://www.mkyong.com/java/jackson-2-convert-java-object-to-from-json/
+
 # How will tests use this? (Presumably you don't want to use the same JSON file for tests as you would in production)
 
 Write expected value in JSON and store in variable. Create new transaction and set values. Turn transaction into JSON. Get back string representation in JSON. Assert that values are same.
