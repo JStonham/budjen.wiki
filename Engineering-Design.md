@@ -27,3 +27,6 @@ We will need different JSON files for the test and production codes as the tests
 
 ## JSON Interpreter
 ![json interpreter](https://user-images.githubusercontent.com/38816254/50546186-67678a80-0c1b-11e9-9405-dd3ebb25cea0.jpg)
+
+## Adding and Printing Transactions
+![add and print transactions](https://user-images.githubusercontent.com/38816254/50546196-98e05600-0c1b-11e9-89e5-17b159705354.jpg)
