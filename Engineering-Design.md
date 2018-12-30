@@ -12,6 +12,9 @@ Java can create JSON representations of its objects using JSONArray and JSONObje
 | object | java.util.Map    |
 ```
 
+## JSON Example
+![json example](https://user-images.githubusercontent.com/38816254/50546172-39824600-0c1b-11e9-8c9d-f54bf2fa417d.jpg)
+
 # How are classes going to use this?
 
 Create a PersistTransaction class with method. Method takes list of transactions as argument and converts to strings and writes to a file. Returns JSON representations of strings.
