@@ -94,3 +94,5 @@ budjen add --debit --description "holiday"
 
 Error: 'budjen add' called without required parameter: '--amount'
 ```
+
+![product design](https://user-images.githubusercontent.com/38816254/49899590-06d30200-fe54-11e8-86c7-a907aa1339cc.jpg)
