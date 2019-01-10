@@ -1,32 +1,50 @@
-# How does Java use (read and write) JSON?
+The object is to persist the list of transactions between different instances of the application.
 
-There is no built-in support for JavaScript Object Notation (JSON) in Java so we need to add a gradle dependency that includes a module that can communicate with JSON. Which module to use will depend on the size of the files. For lots of big files, Jaskson is most performant, for lots of small files, GSON is most performant, and for files of varying sizes JSON-simple is the best bet.
+- `Application`:
+    - validate
+    - convert to transaction
+    - pass transaction to `TransactionAppender`
+- `TransactionAppender`:
+    - Call the `TransactionRepository` to get a `String` of JSON.
+    - Convert the `String` into a `List<Transaction>` by calling `JsonInterpreter`.
+    - Add the new transaction to this `List<Transaction>`.
+    - Give this `List<Transaction>` to Application to print.
+    - Convert the appended `List<Transaction>` to a `String` of JSON again by calling `JsonInterpreter`.
+    - Give this `String` to the `TransactionRepository` again to write to disk.
+- `JsonInterpreter`:
+    - `String transactionsToString(List<Transaction)`. Get JSON `String` from `TransactionRepository`. Acceptance test is a `String` in the correct JSON format below.
+    - `List<Transaction> stringToTransactions(String)`. Get `List<Transaction>` from `TransactionAppender`. Acceptance test is list of transactions with correct components.
+JSON `String` example format:
 
-Java can create JSON representations of its objects using JSONArray and JSONObject. JSONArray has an add() method which adds objects of type JSONObject, and JSONObject has a put() method to populate fields. The difference between JSONArray/JavaList and JSONObject/JavaMap is that although they are both objects, array/list is an ordered sequence where components are identified by their place in the list. In contrast, object/map is an unordered collection of components that can be identified by their specified keys.
-
+``` json
+{
+  "transactions": [
+    {
+      "type":"DEBIT",
+      "description":"Plastic Surgery",
+      "money":-2500000,
+      "date":"2018-06-13"
+    },
+    {
+      "type":"CREDIT",
+      "description":"Let Flat",
+      "money":420000,
+      "date":"2018-06-08"
+    }
+  ]
+}
 ```
-|  JSON  |       Java       |
-| ------ | ---------------- |
-| string | java.lang.String |
-| array  | java.util.List   |
-| object | java.util.Map    |
-```
 
-## JSON Example
-![json example](https://user-images.githubusercontent.com/38816254/50546172-39824600-0c1b-11e9-8c9d-f54bf2fa417d.jpg)
+- `TransactionRepository`:
+    - `String findStoredJson()` if not found create new JSON file `{}`, if not valid JSON `throw new RuntimeException("Contact the developer at example.com")`.
+    - `void storeJson(String json)`. Save to `~/.config//budjen/transactions.json`.  If file not found `throw new RuntimeException("Contact the developer at example.com")`.
 
-# How are classes going to use this?
-
-Create a PersistTransaction class with method. Method takes list of transactions as argument and converts to strings and writes to a file. Returns JSON representations of strings.
-
-http://www.mkyong.com/java/jackson-2-convert-java-object-to-from-json/
-
-# How will tests use this? (Presumably you don't want to use the same JSON file for tests as you would in production)
-
-We will need different JSON files for the test and production codes as the tests should not effect the production code and changes to the production code will make the tests fail.
-
-## JSON Interpreter
 ![json interpreter](https://user-images.githubusercontent.com/38816254/50546186-67678a80-0c1b-11e9-9405-dd3ebb25cea0.jpg)
-
-## Adding and Printing Transactions
 ![add and print transactions](https://user-images.githubusercontent.com/38816254/50546196-98e05600-0c1b-11e9-89e5-17b159705354.jpg)
+
+## Acceptance Criteria
+
+1. Given I have not yet used the application, when I run `budjen print` then I expect no transactions.
+1. Given I have not yet used the application and I provide a transaction, when I run `budjen add` then I expect transaction to be saved.
+1. Given I have previously used the application, when I run `budjen print` then I expect a list of transactions.
+1. Given I changed the JSON file to be rubbish, when I run `budjen print` then I only expect a message telling me to contact the developer.
